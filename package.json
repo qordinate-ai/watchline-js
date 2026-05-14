@@ -1,0 +1,65 @@
+{
+  "name": "@watchline/sdk-js",
+  "version": "0.1.1",
+  "description": "JavaScript client for the Watchline API.",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://watch.qordinate.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qordinate-ai/watchline-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qordinate-ai/watchline-js/issues"
+  },
+  "keywords": [
+    "watchline",
+    "agents",
+    "event-layer",
+    "proactive-agents",
+    "webhooks",
+    "mcp",
+    "sdk"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "dist",
+    "!dist/**/*.map"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm build",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.6.0",
+    "prettier": "^3.8.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.3"
+  },
+  "packageManager": "pnpm@11.1.1"
+}
